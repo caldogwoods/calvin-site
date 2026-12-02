@@ -1,0 +1,19 @@
+.error {
+  margin-bottom: var(--space-5);
+}
+
+/* Add form on the left, owned games on the right */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 2fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}

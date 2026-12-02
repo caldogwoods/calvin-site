@@ -1,0 +1,27 @@
+/* Game covers are about 3:4 */
+.cover {
+  flex: none;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  box-shadow: var(--shadow-thumb);
+}
+
+/* Sizes */
+.sm {
+  width: 36px;
+  height: 48px;
+}
+
+.md {
+  width: 48px;
+  height: 64px;
+}
+
+/* No image */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient);
+  font-size: var(--font-md);
+}

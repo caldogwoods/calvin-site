@@ -15,6 +15,7 @@ import Login from './components/Login';
 import Register from './components/Register';
 import PlayHistory from './play/PlayHistory';
 import PsnGameTrophies from './play/PsnGameTrophies';
+import GameLibrary from './library/GameLibrary';
 import ProtectedRoute from './components/ProtectedRoute';
 import AdminRoute from './components/AdminRoute';
 import PaletteSwitcher from './components/PaletteSwitcher';
@@ -84,6 +85,14 @@ function AppContent() {
           element={
             <ProtectedRoute>
               <PsnGameTrophies />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="game-library"
+          element={
+            <ProtectedRoute>
+              <GameLibrary />
             </ProtectedRoute>
           }
         />
