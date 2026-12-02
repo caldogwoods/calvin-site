@@ -1,0 +1,48 @@
+/* Link to the stats page, around the badge */
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+
+.link:hover {
+  transform: scale(1.02);
+}
+
+.link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+  border-radius: var(--radius-lg);
+}
+
+/* Badge: emoji, then level, points, and next level */
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--gradient);
+  color: white;
+  box-shadow: 0 4px 15px var(--accent-shadow);
+}
+
+.emoji {
+  font-size: 36px;
+}
+
+.title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+}
+
+.points {
+  font-size: var(--font-md);
+  opacity: 0.9;
+}
+
+.nextLevel {
+  margin-top: var(--space-1);
+  font-size: var(--font-xs);
+  opacity: 0.8;
+}

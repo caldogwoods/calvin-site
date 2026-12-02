@@ -3,16 +3,24 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { findEntryByName } from '../media/mediaTypes';
 import DebugPanel from '../components/DebugPanel';
+import Page from '../ui/Page';
+import Card from '../ui/Card';
+import BackLink from '../ui/BackLink';
+import Banner from '../ui/Banner';
+import EmptyState from '../ui/EmptyState';
+import LinkButton from '../ui/LinkButton';
+import ErrorText from '../ui/ErrorText';
+import SegmentedControl from '../ui/SegmentedControl';
+import TrophyHeader from './TrophyHeader';
+import TrophyRow from './TrophyRow';
 import { getPsnRaw, getPsnTrophies } from './psnApi';
 import { readCache, writeCache } from './psnCache';
-import './PlayHistory.css';
+import { TYPE_ORDER } from './trophyTypes';
+import styles from './styles/PsnGameTrophies.module.css';
 
 // All trophies for one PlayStation game, opened from the Play History game list.
 // The list page passes the game (name, cover, hours) in the link state, so the
 // header can show at once while the trophies load.
-
-const TYPE_ORDER = ['platinum', 'gold', 'silver', 'bronze'];
-const TYPE_LABELS = { platinum: 'Platinum', gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
 
 const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
 
@@ -67,33 +75,6 @@ const FILTERS = [
   { key: 'unearned', label: 'Not earned' },
 ];
 
-// PlayStation's rarity bands
-function rarityLabel(rate) {
-  if (rate == null) {
-    return null;
-  }
-  if (rate <= 5) {
-    return 'Ultra rare';
-  }
-  if (rate <= 15) {
-    return 'Very rare';
-  }
-  if (rate <= 50) {
-    return 'Rare';
-  }
-  return 'Common';
-}
-
-function formatDateTime(iso) {
-  return new Date(iso).toLocaleString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
-}
-
 // A game played this recently counts as "still playing" in a new review
 const STILL_PLAYING_DAYS = 14;
 
@@ -129,24 +110,6 @@ function reviewPrefill(listGame, game) {
   return { type: 'games', values, source: 'PlayStation' };
 }
 
-function formatDate(iso) {
-  return new Date(iso).toLocaleDateString(undefined, {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
-
-function formatHours(minutes) {
-  if (!minutes) {
-    return null;
-  }
-  if (minutes < 60) {
-    return `${minutes}m played`;
-  }
-  return `${Math.round(minutes / 60).toLocaleString()}h played`;
-}
-
 function sortTrophies(trophies, sortKey, dir) {
   const sort = SORTS.find((s) => s.key === sortKey);
   const direction = dir === 'asc' ? 1 : -1;
@@ -172,39 +135,26 @@ function sortTrophies(trophies, sortKey, dir) {
   return [...sorted.filter(isPlatinum), ...sorted.filter((trophy) => !isPlatinum(trophy))];
 }
 
-function TrophyRow({ trophy, groupName, reveal }) {
-  const concealed = trophy.hidden && !trophy.earned && !reveal;
-  const rarity = rarityLabel(trophy.earnedRate);
+function ReviewLink({ listGame, game, isAdmin }) {
+  const existingReview = findEntryByName('games', listGame?.name || game?.name);
+  if (existingReview) {
+    return (
+      <LinkButton to={`/media-reviews/games?open=${existingReview.id}`}>
+        <span aria-hidden="true">★</span> View review
+      </LinkButton>
+    );
+  }
+  // The review form is admin-only, so only admins see this
+  if (!isAdmin || !(listGame || game)) {
+    return null;
+  }
   return (
-    <li className={`tr-row ${trophy.earned ? 'earned' : 'unearned'}`}>
-      {concealed ? (
-        <div className="tr-icon tr-icon-hidden" aria-hidden="true">
-          ?
-        </div>
-      ) : (
-        <img className="tr-icon" src={trophy.iconUrl} alt="" loading="lazy" />
-      )}
-      <div className="tr-main">
-        <span className="tr-name">
-          <span className={`tr-type ${trophy.type}`}>{TYPE_LABELS[trophy.type]}</span>
-          {concealed ? 'Hidden trophy' : trophy.name}
-        </span>
-        <span className="tr-detail">
-          {concealed ? 'Earn this trophy, or reveal hidden trophies, to see it.' : trophy.detail}
-        </span>
-        {groupName && <span className="tr-group">{groupName}</span>}
-      </div>
-      <div className="tr-side">
-        {trophy.earnedRate != null && (
-          <span className={`tr-rarity ${rarity.toLowerCase().replace(' ', '-')}`}>
-            {trophy.earnedRate}% · {rarity}
-          </span>
-        )}
-        <span className="tr-earned">
-          {trophy.earned ? formatDateTime(trophy.earnedAt) : 'Not earned'}
-        </span>
-      </div>
-    </li>
+    <LinkButton
+      to="/media-reviews/new?type=games"
+      state={{ prefill: reviewPrefill(listGame, game) }}
+    >
+      <span aria-hidden="true">✎</span> Write a review
+    </LinkButton>
   );
 }
 
@@ -283,9 +233,9 @@ export default function PsnGameTrophies() {
     return sortTrophies(filtered, sortKey, dir);
   }, [game, filter, group, sortKey, dir]);
 
-  const chooseSort = (sort) => {
-    setSortKey(sort.key);
-    setDir(sort.defaultDir);
+  const chooseSort = (key) => {
+    setSortKey(key);
+    setDir(SORTS.find((sort) => sort.key === key).defaultDir);
   };
 
   const currentSort = SORTS.find((s) => s.key === sortKey);
@@ -297,49 +247,54 @@ export default function PsnGameTrophies() {
 
   let body;
   if (error && !data) {
-    body = <p className="ph-error tr-message">{error}</p>;
+    body = (
+      <EmptyState>
+        <ErrorText>{error}</ErrorText>
+      </EmptyState>
+    );
   } else if (!data) {
-    body = <p className="tr-message">Loading trophies…</p>;
+    body = (
+      <EmptyState>
+        <p>Loading trophies…</p>
+      </EmptyState>
+    );
   } else if (data.status === 'unlinked' || (data.status === 'expired' && !game)) {
     body = (
-      <p className="tr-message">
-        {data.status === 'expired'
-          ? 'Your PlayStation sign-in expired.'
-          : 'Your PlayStation account is not connected.'}{' '}
-        <Link to="/play-history">Go to Play History</Link> to connect it.
-      </p>
+      <EmptyState>
+        <p>
+          {data.status === 'expired'
+            ? 'Your PlayStation sign-in expired.'
+            : 'Your PlayStation account is not connected.'}{' '}
+          <Link to="/play-history">Go to Play History</Link> to connect it.
+        </p>
+      </EmptyState>
     );
   } else if (!game) {
-    body = <p className="tr-message">This game has no trophies.</p>;
+    body = (
+      <EmptyState>
+        <p>This game has no trophies.</p>
+      </EmptyState>
+    );
   } else {
     body = (
       <>
         {data.status === 'expired' && (
-          <div className="ph-banner">
+          <Banner inset>
             Your PlayStation sign-in expired.{' '}
             <Link to="/play-history">Reconnect on Play History</Link> to refresh.
-          </div>
+          </Banner>
         )}
-        {(error || data.warning) && <div className="ph-banner">{error || data.warning}</div>}
-        <div className="ph-toolbar tr-toolbar">
-          <div className="ph-sort" role="group" aria-label="Sort trophies">
-            {SORTS.map((sort) => (
-              <button
-                key={sort.key}
-                type="button"
-                className={sort.key === sortKey ? 'active' : ''}
-                aria-pressed={sort.key === sortKey}
-                onClick={() => {
-                  chooseSort(sort);
-                }}
-              >
-                {sort.label}
-              </button>
-            ))}
-          </div>
+        {(error || data.warning) && <Banner inset>{error || data.warning}</Banner>}
+        <div className={styles.sortBar}>
+          <SegmentedControl
+            label="Sort trophies"
+            options={SORTS}
+            value={sortKey}
+            onChange={chooseSort}
+          />
           <button
             type="button"
-            className="tr-direction"
+            className={styles.direction}
             onClick={() => {
               setDir((d) => (d === 'asc' ? 'desc' : 'asc'));
             }}
@@ -349,25 +304,16 @@ export default function PsnGameTrophies() {
           </button>
         </div>
 
-        <div className="ph-toolbar tr-filters">
-          <div className="ph-sort" role="group" aria-label="Show trophies">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                type="button"
-                className={f.key === filter ? 'active' : ''}
-                aria-pressed={f.key === filter}
-                onClick={() => {
-                  setFilter(f.key);
-                }}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
+        <div className={styles.filterBar}>
+          <SegmentedControl
+            label="Show trophies"
+            options={FILTERS}
+            value={filter}
+            onChange={setFilter}
+          />
           {groupNames && (
             <select
-              className="tr-select"
+              className={styles.select}
               value={group}
               onChange={(e) => {
                 setGroup(e.target.value);
@@ -383,7 +329,7 @@ export default function PsnGameTrophies() {
             </select>
           )}
           {hasHidden && (
-            <label className="tr-reveal">
+            <label className={styles.reveal}>
               <input
                 type="checkbox"
                 checked={reveal}
@@ -396,7 +342,7 @@ export default function PsnGameTrophies() {
           )}
         </div>
 
-        <ul className="tr-list">
+        <ul className={styles.list}>
           {shown.map((trophy) => (
             <TrophyRow
               key={trophy.id}
@@ -406,24 +352,20 @@ export default function PsnGameTrophies() {
             />
           ))}
         </ul>
-        {shown.length === 0 && <p className="ph-no-results">No trophies match these filters.</p>}
+        {shown.length === 0 && (
+          <EmptyState>
+            <p>No trophies match these filters.</p>
+          </EmptyState>
+        )}
       </>
     );
   }
 
-  const name = game?.name || listGame?.name || 'Trophies';
-  const existingReview = findEntryByName('games', listGame?.name || game?.name);
-  const cover = listGame?.imageUrl || game?.iconUrl;
-  const earnedTotal = game ? Object.values(game.earnedCounts).reduce((a, b) => a + b, 0) : 0;
-  const definedTotal = game ? Object.values(game.definedCounts).reduce((a, b) => a + b, 0) : 0;
-
   return (
-    <div className="play-history-container">
-      <div className="tr-topbar">
-        <Link to="/play-history" className="tr-back">
-          ← Play History
-        </Link>
-        <div className="tr-topbar-actions">
+    <Page>
+      <div className={styles.topbar}>
+        <BackLink to="/play-history">← Play History</BackLink>
+        <div className={styles.topbarActions}>
           {isAdmin && (
             <DebugPanel
               name={`psn-trophies-${titleId}`}
@@ -431,83 +373,23 @@ export default function PsnGameTrophies() {
               loadRaw={() => getPsnRaw(titleId)}
             />
           )}
-          {existingReview ? (
-            <Link
-              to={`/media-reviews/games?open=${existingReview.id}`}
-              className="tr-review-button"
-            >
-              <span aria-hidden="true">★</span> View review
-            </Link>
-          ) : (
-            // The review form is admin-only, so only admins see this
-            isAdmin &&
-            (listGame || game) && (
-              <Link
-                to="/media-reviews/new?type=games"
-                state={{ prefill: reviewPrefill(listGame, game) }}
-                className="tr-review-button"
-              >
-                <span aria-hidden="true">✎</span> Write a review
-              </Link>
-            )
-          )}
+          <ReviewLink listGame={listGame} game={game} isAdmin={isAdmin} />
         </div>
       </div>
 
-      <section className="play-history-card playstation">
-        <div className="tr-header">
-          {cover ? (
-            <img className="tr-cover" src={cover} alt="" />
-          ) : (
-            <div className="tr-cover ph-cover-placeholder">🎮</div>
-          )}
-          <div className="tr-heading">
-            <h2>{name}</h2>
-            <div className="tr-subline">
-              {(game?.platform || listGame?.platform) && (
-                <span className="ph-chip">{game?.platform || listGame?.platform}</span>
-              )}
-              {formatHours(listGame?.playMinutes)}
-            </div>
-            {data?.updatedAt && (
-              <div className="tr-updated">
-                Updated {formatDate(data.updatedAt)}
-                <button
-                  type="button"
-                  className="ph-text-button"
-                  onClick={refresh}
-                  disabled={refreshing}
-                >
-                  {refreshing ? 'Refreshing…' : 'Refresh'}
-                </button>
-              </div>
-            )}
-            {game && (
-              <>
-                <div className="tr-progress" aria-label={`${game.progress}% complete`}>
-                  <div className="tr-progress-bar">
-                    <div style={{ width: `${game.progress}%` }} />
-                  </div>
-                  <span>{game.progress}%</span>
-                </div>
-                <div className="tr-counts">
-                  <span className="tr-count-total">
-                    {earnedTotal} / {definedTotal} trophies
-                  </span>
-                  {TYPE_ORDER.filter((type) => game.definedCounts[type]).map((type) => (
-                    <span key={type} className="tr-count">
-                      <span className={`tr-dot ${type}`} aria-hidden="true" />
-                      {TYPE_LABELS[type]} {game.earnedCounts[type]}/{game.definedCounts[type]}
-                    </span>
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
+      <Card>
+        <TrophyHeader
+          name={game?.name || listGame?.name || 'Trophies'}
+          cover={listGame?.imageUrl || game?.iconUrl}
+          platform={game?.platform || listGame?.platform}
+          playMinutes={listGame?.playMinutes}
+          updatedAt={data?.updatedAt}
+          refreshing={refreshing}
+          onRefresh={refresh}
+          game={game}
+        />
         {body}
-      </section>
-    </div>
+      </Card>
+    </Page>
   );
 }

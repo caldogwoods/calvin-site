@@ -1,0 +1,72 @@
+/* Row of recent days */
+.history {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: white;
+  box-shadow: var(--shadow-card);
+}
+
+/* One day: weekday and dot */
+.day {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 6px 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.day:hover {
+  background: var(--surface-hover);
+}
+
+.day:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+.selected {
+  background: var(--accent-soft);
+}
+
+.weekday {
+  color: var(--text-subtle);
+  font-size: var(--font-xs);
+}
+
+/* Dot: darker when more goals were met */
+.dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.dotLow {
+  background: var(--accent-soft-hover);
+}
+
+.dotHigh {
+  background: color-mix(in srgb, var(--accent) 45%, white);
+  color: white;
+}
+
+.dotAll {
+  background: var(--gradient);
+  color: white;
+}

@@ -1,0 +1,32 @@
+/* Small pill at the bottom left of the screen */
+.wrapper {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  background: white;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  font-size: var(--font-sm);
+  color: var(--text-body);
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gradient);
+}
+
+.select {
+  font: inherit;
+  border: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}

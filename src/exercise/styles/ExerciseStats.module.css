@@ -1,0 +1,49 @@
+.backRow {
+  margin-bottom: var(--space-3);
+}
+
+.error {
+  margin-bottom: var(--space-5);
+}
+
+/* Card grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--space-6);
+}
+
+/* display: grid makes the card inside fill the cell height */
+.wideCell {
+  display: grid;
+  grid-column: span 1;
+}
+
+/* Wide screens */
+@media (min-width: 1200px) {
+  .wideCell {
+    grid-column: span 2;
+  }
+}
+
+/* Goal card when no goal is set */
+.noGoal {
+  padding: var(--space-5) 0;
+  text-align: center;
+}
+
+.noGoal p {
+  margin: 0 0 var(--space-4);
+  color: var(--text-subtle);
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wideCell {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,64 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--text-body);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--font-xs);
+}
+
+/* The control in children */
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: white;
+  font: inherit;
+  font-size: var(--font-md);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.field input:disabled,
+.field select:disabled,
+.field textarea:disabled {
+  background: var(--surface-tint);
+  color: var(--text-subtle);
+  cursor: not-allowed;
+}
+
+/* Phones: 16px stops iOS Safari from zooming in when a control gets focus */
+@media (max-width: 768px) {
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+}

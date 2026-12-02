@@ -1,0 +1,52 @@
+/* Radio buttons that look like a segmented control */
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  margin-bottom: var(--space-5);
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 7px;
+  color: var(--accent-strong);
+  font-size: var(--font-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.option:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.active,
+.active:hover {
+  background: white;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+/* Keep the radio usable by keyboard and screen readers, but hide the dot */
+.option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.option:focus-within {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+}

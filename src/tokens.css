@@ -1,0 +1,38 @@
+/*
+ * Sizes for spacing, text, corners, and shadows.
+ *
+ * Pick from these in place of a new pixel value, so that the pages stay
+ * consistent. The colors are in theme.css.
+ */
+:root {
+  /* Spacing: padding, margin, and gap */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Text sizes */
+  --font-xs: 12px;
+  --font-sm: 13px;
+  --font-md: 14px;
+  --font-lg: 17px;
+  --font-xl: 22px;
+  --font-2xl: 28px;
+
+  /* Corners */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.08);
+  --shadow-thumb: 0 1px 4px rgba(0, 0, 0, 0.15);
+
+  /* Keyboard focus on buttons, links, and inputs */
+  --focus-outline: 2px solid var(--accent);
+}

@@ -1,0 +1,36 @@
+/* Same shape as a padded ui Card, with the gradient background */
+.card {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--gradient);
+  color: white;
+  box-shadow: var(--shadow-card);
+}
+
+.display {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.emoji {
+  font-size: 64px;
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-xl);
+  font-weight: 600;
+}
+
+.points {
+  font-size: var(--font-lg);
+  opacity: 0.9;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .card {
+    padding: var(--space-4);
+  }
+}

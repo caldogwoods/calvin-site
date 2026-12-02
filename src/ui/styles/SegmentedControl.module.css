@@ -1,0 +1,45 @@
+.group {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+/* One choice */
+.option {
+  padding: 6px 14px;
+  background: none;
+  border: none;
+  border-radius: 7px;
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--accent-strong);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+.option:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* The chosen option */
+.chosen {
+  background: white;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.chosen:hover {
+  background: white;
+}
+
+.option:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+}

@@ -1,0 +1,32 @@
+.track {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+}
+
+/* Heights */
+.sm {
+  height: 8px;
+}
+
+.md {
+  height: 12px;
+}
+
+.lg {
+  height: 24px;
+}
+
+/* Filled part */
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  transition: width 0.3s ease-out;
+}
+
+.muted {
+  background: color-mix(in srgb, var(--accent) 60%, white);
+}

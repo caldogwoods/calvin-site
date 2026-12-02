@@ -1,21 +1,21 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  LineChart,
-  Line,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  Legend,
-  ResponsiveContainer,
-} from 'recharts';
-import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../supabaseClient';
+import Page from '../ui/Page';
+import PageHeader from '../ui/PageHeader';
+import Card from '../ui/Card';
+import Banner from '../ui/Banner';
+import Button from '../ui/Button';
+import BackLink from '../ui/BackLink';
+import CardHeading from '../ui/CardHeading';
+import GoalForm from './GoalForm';
+import GoalSummary from './GoalSummary';
+import LevelCard from './LevelCard';
+import PointsByTypeChart from './PointsByTypeChart';
+import PointsOverTimeChart from './PointsOverTimeChart';
+import QuickStats from './QuickStats';
 import { POINT_THRESHOLDS } from './constants';
-import './ExerciseStats.css';
+import styles from './styles/ExerciseStats.module.css';
 
 export default function ExerciseStats() {
   const { user } = useAuth();
@@ -212,263 +212,94 @@ export default function ExerciseStats() {
 
   if (loading) {
     return (
-      <div className="stats-container">
+      <Page>
         <p>Loading...</p>
-      </div>
+      </Page>
     );
   }
 
   return (
-    <div className="stats-container">
-      <div className="stats-header">
-        <Link to="/exercise-tracker" className="back-link">
-          ← Back to Tracker
-        </Link>
-        <h2>Exercise Stats</h2>
+    <Page>
+      <div className={styles.backRow}>
+        <BackLink to="/exercise-tracker">← Back to Tracker</BackLink>
       </div>
+      <PageHeader title="Exercise Stats" />
 
-      {error && <div className="error-message">{error}</div>}
-
-      <div className="stats-grid">
-        {/* Current Level Card */}
-        <div className="stat-card level-card">
-          <h3>Current Level</h3>
-          <div className="level-display">
-            <span className="level-emoji-large">{currentLevel.emoji}</span>
-            <div className="level-info">
-              <div className="level-title-large">{currentLevel.title}</div>
-              <div className="points-text-large">{Math.round(totalPoints * 10) / 10} points</div>
-            </div>
-          </div>
+      {error && (
+        <div className={styles.error}>
+          <Banner tone="error">{error}</Banner>
         </div>
+      )}
 
-        {/* Goal Card */}
-        <div className="stat-card goal-card">
-          <h3>Goal</h3>
+      <div className={styles.grid}>
+        <LevelCard currentLevel={currentLevel} totalPoints={totalPoints} />
+
+        <Card padded>
+          <CardHeading>Goal</CardHeading>
           {goal && editingGoal && (
-            <form onSubmit={handleUpdateGoal} className="goal-form">
-              <div className="form-group">
-                <label htmlFor="edit-goal-name">Goal Name (Optional)</label>
-                <input
-                  id="edit-goal-name"
-                  type="text"
-                  value={goalName}
-                  onChange={(e) => {
-                    setGoalName(e.target.value);
-                  }}
-                  placeholder="e.g., Summer Fitness Challenge"
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="edit-target-points">Target Points</label>
-                <input
-                  id="edit-target-points"
-                  type="number"
-                  value={targetPoints}
-                  onChange={(e) => {
-                    setTargetPoints(e.target.value);
-                  }}
-                  required
-                  min="1"
-                />
-              </div>
-              <div className="form-group">
-                <label htmlFor="edit-end-date">End Date</label>
-                <input
-                  id="edit-end-date"
-                  type="date"
-                  value={endDate}
-                  onChange={(e) => {
-                    setEndDate(e.target.value);
-                  }}
-                  required
-                  min={new Date().toISOString().split('T')[0]}
-                />
-              </div>
-              <div className="form-buttons">
-                <button type="submit" className="btn-primary">
-                  Update Goal
-                </button>
-                <button type="button" onClick={cancelEdit} className="btn-secondary">
-                  Cancel
-                </button>
-              </div>
-            </form>
+            <GoalForm
+              idPrefix="edit-"
+              goalName={goalName}
+              targetPoints={targetPoints}
+              endDate={endDate}
+              onGoalNameChange={setGoalName}
+              onTargetPointsChange={setTargetPoints}
+              onEndDateChange={setEndDate}
+              onSubmit={handleUpdateGoal}
+              submitLabel="Update Goal"
+              onCancel={cancelEdit}
+            />
           )}
           {goal && !editingGoal && (
-            <div className="goal-display">
-              <div className="goal-info">
-                {goal.name && <div className="goal-name">{goal.name}</div>}
-                <div className="goal-target">
-                  {goal.target_points} points by {new Date(goal.end_date).toLocaleDateString()}
-                </div>
-                <div className="goal-status">
-                  <div className="goal-stat">
-                    <span className="goal-label">Points Left:</span>
-                    <span className="goal-value">{pointsLeft}</span>
-                  </div>
-                  <div className="goal-stat">
-                    <span className="goal-label">Days Left:</span>
-                    <span className="goal-value">{daysLeft}</span>
-                  </div>
-                </div>
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
-                </div>
-                <div className="progress-text">{Math.round(progressPercent)}% complete</div>
-              </div>
-              <div className="form-buttons">
-                <button type="button" onClick={handleEditGoal} className="btn-primary">
-                  Edit Goal
-                </button>
-                <button type="button" onClick={handleDeleteGoal} className="btn-secondary">
-                  Clear Goal
-                </button>
-              </div>
+            <GoalSummary
+              goal={goal}
+              pointsLeft={pointsLeft}
+              daysLeft={daysLeft}
+              progressPercent={progressPercent}
+              onEdit={handleEditGoal}
+              onClear={handleDeleteGoal}
+            />
+          )}
+          {!goal && showGoalForm && (
+            <GoalForm
+              idPrefix=""
+              goalName={goalName}
+              targetPoints={targetPoints}
+              endDate={endDate}
+              onGoalNameChange={setGoalName}
+              onTargetPointsChange={setTargetPoints}
+              onEndDateChange={setEndDate}
+              onSubmit={handleSetGoal}
+              submitLabel="Set Goal"
+              onCancel={() => {
+                setShowGoalForm(false);
+              }}
+            />
+          )}
+          {!goal && !showGoalForm && (
+            <div className={styles.noGoal}>
+              <p>No active goal set</p>
+              <Button
+                onClick={() => {
+                  setShowGoalForm(true);
+                }}
+              >
+                Set Goal
+              </Button>
             </div>
           )}
-          {!goal && (
-            <div className="no-goal">
-              {showGoalForm ? (
-                <form onSubmit={handleSetGoal} className="goal-form">
-                  <div className="form-group">
-                    <label htmlFor="goal-name">Goal Name (Optional)</label>
-                    <input
-                      id="goal-name"
-                      type="text"
-                      value={goalName}
-                      onChange={(e) => {
-                        setGoalName(e.target.value);
-                      }}
-                      placeholder="e.g., Summer Fitness Challenge"
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="target-points">Target Points</label>
-                    <input
-                      id="target-points"
-                      type="number"
-                      value={targetPoints}
-                      onChange={(e) => {
-                        setTargetPoints(e.target.value);
-                      }}
-                      required
-                      min="1"
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label htmlFor="end-date">End Date</label>
-                    <input
-                      id="end-date"
-                      type="date"
-                      value={endDate}
-                      onChange={(e) => {
-                        setEndDate(e.target.value);
-                      }}
-                      required
-                      min={new Date().toISOString().split('T')[0]}
-                    />
-                  </div>
-                  <div className="form-buttons">
-                    <button type="submit" className="btn-primary">
-                      Set Goal
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowGoalForm(false);
-                      }}
-                      className="btn-secondary"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </form>
-              ) : (
-                <div>
-                  <p>No active goal set</p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowGoalForm(true);
-                    }}
-                    className="btn-primary"
-                  >
-                    Set Goal
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
+        </Card>
+
+        {/* Each chart is in a wide cell; the cell stretches its card to the row height */}
+        <div className={styles.wideCell}>
+          <PointsOverTimeChart data={cumulativeData} />
+        </div>
+        <div className={styles.wideCell}>
+          <PointsByTypeChart data={activityTypeData} />
         </div>
 
-        {/* Cumulative Points Chart */}
-        <div className="stat-card chart-card">
-          <h3>Points Over Time</h3>
-          {cumulativeData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <LineChart data={cumulativeData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Line
-                  type="monotone"
-                  dataKey="total"
-                  stroke="var(--accent)"
-                  strokeWidth={2}
-                  name="Total Points"
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="no-data">No activity data yet</p>
-          )}
-        </div>
-
-        {/* Points by Activity Type */}
-        <div className="stat-card chart-card">
-          <h3>Points by Activity Type</h3>
-          {activityTypeData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={activityTypeData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
-                <YAxis />
-                <Tooltip />
-                <Legend />
-                <Bar dataKey="points" fill="var(--accent)" name="Points" />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <p className="no-data">No activity data yet</p>
-          )}
-        </div>
-
-        {/* Quick Stats */}
-        <div className="stat-card quick-stats-card">
-          <h3>Quick Stats</h3>
-          <div className="quick-stats">
-            <div className="quick-stat">
-              <div className="quick-stat-value">{activities.length}</div>
-              <div className="quick-stat-label">Total Activities</div>
-            </div>
-            <div className="quick-stat">
-              <div className="quick-stat-value">{Math.round(totalPoints * 10) / 10}</div>
-              <div className="quick-stat-label">Total Points</div>
-            </div>
-            <div className="quick-stat">
-              <div className="quick-stat-value">
-                {activities.length > 0
-                  ? Math.round((totalPoints / activities.length) * 10) / 10
-                  : 0}
-              </div>
-              <div className="quick-stat-label">Avg Points/Activity</div>
-            </div>
-          </div>
-        </div>
+        <QuickStats activities={activities} totalPoints={totalPoints} />
       </div>
-    </div>
+    </Page>
   );
 }

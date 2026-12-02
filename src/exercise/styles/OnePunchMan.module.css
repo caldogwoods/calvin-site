@@ -1,0 +1,36 @@
+/* Streak counter */
+.streak {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 22px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient);
+  color: white;
+  font-size: var(--font-sm);
+  box-shadow: 0 4px 15px var(--accent-shadow);
+}
+
+.streakNumber {
+  font-size: var(--font-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.error {
+  margin-bottom: var(--space-4);
+}
+
+/* Exercise cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

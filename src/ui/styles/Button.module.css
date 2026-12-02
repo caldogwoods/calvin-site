@@ -1,0 +1,94 @@
+/* Primary: gradient fill */
+.primary {
+  padding: var(--space-2) var(--space-4);
+  background: var(--gradient);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.primary:hover {
+  opacity: 0.92;
+}
+
+.primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Secondary: white with a border */
+.secondary {
+  padding: var(--space-2) var(--space-4);
+  background: white;
+  color: var(--text-body);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.secondary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Text: small and link-like */
+.text {
+  padding: var(--space-1) 6px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.text:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.text:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Danger: red text (added to .text) */
+.danger {
+  color: var(--danger);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+/* Full width, for forms */
+.fullWidth {
+  width: 100%;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* Keyboard focus */
+.primary:focus-visible,
+.secondary:focus-visible,
+.text:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

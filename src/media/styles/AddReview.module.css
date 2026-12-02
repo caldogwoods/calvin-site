@@ -1,0 +1,51 @@
+/* This page is narrower than the other pages */
+.narrow {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Keeps the link at the bottom of the title row */
+.backLink {
+  align-self: flex-end;
+}
+
+/* Notices above the form; the box takes no space when it is empty */
+.notices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.notices:empty {
+  display: none;
+}
+
+.info {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: var(--font-md);
+}
+
+/* Form on the left, cover preview on the right */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

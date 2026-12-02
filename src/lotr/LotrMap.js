@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import './LotrMap.css';
+import styles from './styles/LotrMap.module.css';
 import firstAgeMap from '../assets/lotr-first-age-map.webp';
 import secondAgeMap from '../assets/map-of-middle-earth.jpeg';
 import middleEarthMap from '../assets/middle-earth-detailed.jpg';
@@ -116,8 +116,8 @@ export default function LotrMap() {
   }, [indexForClientX]);
 
   return (
-    <div className="lotr-map-container">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <div className={styles.page}>
+      <div className={styles.titleRow}>
         <h2>LOTR Map</h2>
         <h3>...under construction</h3>
         <div>
@@ -125,20 +125,20 @@ export default function LotrMap() {
         </div>
       </div>
 
-      <div className="map-wrapper">
-        <div className="selected-era" aria-live="polite">
+      <div className={styles.mapWrapper}>
+        <div className={styles.selectedEra} aria-live="polite">
           {ERAS[selected]}
         </div>
         <img
-          className="map-image"
+          className={styles.mapImage}
           src={imageSrc}
           alt={`Map of Middle-earth (${ERAS[selected]})`}
           onError={(e) => {
             e.currentTarget.style.display = 'none';
             const parent = e.currentTarget.parentElement;
-            if (parent && !parent.querySelector('.map-fallback')) {
+            if (parent && !parent.querySelector(`.${styles.fallback}`)) {
               const fallback = document.createElement('div');
-              fallback.className = 'map-fallback';
+              fallback.className = styles.fallback;
               fallback.textContent = 'Map image not found';
               parent.appendChild(fallback);
             }
@@ -146,14 +146,14 @@ export default function LotrMap() {
         />
       </div>
 
-      <div className="timeline" aria-label="Timeline of Ages">
-        <div className="timeline-track" ref={trackRef}>
-          <div className="track-line" />
+      <div className={styles.timeline} aria-label="Timeline of Ages">
+        <div className={styles.track} ref={trackRef}>
+          <div className={styles.trackLine} />
 
           {positions.map((pct, i) => (
             <div
               key={ERAS[i]}
-              className={`notch ${i === selected ? 'active' : ''}`}
+              className={i === selected ? `${styles.notch} ${styles.active}` : styles.notch}
               onClick={() => {
                 setSelected(i);
               }}
@@ -171,7 +171,7 @@ export default function LotrMap() {
 
           <div
             ref={handleRef}
-            className="timeline-handle"
+            className={styles.handle}
             style={{ left: `${positions[selected]}%` }}
             role="slider"
             aria-valuemin={0}
@@ -181,9 +181,9 @@ export default function LotrMap() {
           />
         </div>
 
-        <div className="notch-labels">
+        <div className={styles.labels}>
           {ERAS.map((label) => (
-            <div key={label} className="era-label">
+            <div key={label} className={styles.eraLabel}>
               {label}
             </div>
           ))}

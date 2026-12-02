@@ -1,0 +1,17 @@
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.percent {
+  min-width: 44px;
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  font-weight: 600;
+  text-align: right;
+}
+
+.over {
+  color: var(--accent-strong);
+}

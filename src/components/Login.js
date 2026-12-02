@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { returnPath } from './authRedirect';
-import './Auth.css';
+import Banner from '../ui/Banner';
+import Button from '../ui/Button';
+import Field from '../ui/Field';
+import AuthLayout from '../ui/AuthLayout';
+import styles from './styles/Auth.module.css';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -31,48 +35,47 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Login to Calvin's Site</h2>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              id="username"
-              type="text"
-              value={username}
-              onChange={(e) => {
-                setUsername(e.target.value);
-              }}
-              required
-              disabled={loading}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-              }}
-              required
-              disabled={loading}
-            />
-          </div>
-          <button type="submit" disabled={loading} className="btn-primary">
-            {loading ? 'Signing in...' : 'Sign In'}
-          </button>
-        </form>
-        <p className="auth-link">
+    <AuthLayout
+      title="Login to Calvin's Site"
+      footer={
+        <>
           Don’t have an account?{' '}
           <Link to="/register" state={location.state}>
             Register here
           </Link>
-        </p>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <form className={styles.form} onSubmit={handleSubmit}>
+        {error && <Banner tone="error">{error}</Banner>}
+        <Field label="Username" htmlFor="username">
+          <input
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
+            required
+            disabled={loading}
+          />
+        </Field>
+        <Field label="Password" htmlFor="password">
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+            required
+            disabled={loading}
+          />
+        </Field>
+        <Button type="submit" fullWidth disabled={loading}>
+          {loading ? 'Signing in...' : 'Sign In'}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 }

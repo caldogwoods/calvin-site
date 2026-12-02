@@ -1,0 +1,15 @@
+.backLink {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+}
+
+.backLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

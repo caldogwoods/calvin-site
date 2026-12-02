@@ -1,0 +1,19 @@
+.banner {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+}
+
+.warning {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.inset {
+  margin: var(--space-4) var(--space-5) 0;
+}

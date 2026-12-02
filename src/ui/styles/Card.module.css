@@ -1,0 +1,31 @@
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* Title bar */
+.title {
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-tint);
+  border-bottom: 2px solid var(--card-accent, var(--accent));
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Content padding (padded prop) */
+.body {
+  padding: var(--space-6);
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .body {
+    padding: var(--space-4);
+  }
+}
