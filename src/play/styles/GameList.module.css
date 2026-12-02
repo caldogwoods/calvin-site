@@ -1,0 +1,186 @@
+/* Sort and search bar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.search {
+  flex: 0 1 260px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* One game */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.row:hover {
+  background: var(--surface-hover);
+}
+
+.row:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+/* Cover image */
+.cover {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  box-shadow: var(--shadow-thumb);
+}
+
+.coverPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient);
+  font-size: var(--font-xl);
+}
+
+/* Name and dates */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) 14px;
+  color: var(--text-body);
+  font-size: var(--font-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.dateLabel {
+  color: var(--text-subtle);
+}
+
+/* Hours and sessions, on the right */
+.numbers {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours {
+  font-size: var(--font-lg);
+  font-weight: 700;
+}
+
+.sessions {
+  color: var(--text-subtle);
+  font-size: var(--font-sm);
+}
+
+.arrow {
+  flex: none;
+  color: #c5c7d3;
+  font-size: var(--font-xl);
+  line-height: 1;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.row:hover .arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* "Show more" bar at the bottom */
+.more {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--surface-tint);
+  border: none;
+  border-top: 1px solid var(--border);
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 600;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.more:hover {
+  background: var(--accent-soft);
+}
+
+.more:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .search {
+    flex: 1 1 100%;
+  }
+
+  .row {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .cover {
+    width: 44px;
+    height: 44px;
+  }
+
+  .arrow {
+    display: none;
+  }
+}

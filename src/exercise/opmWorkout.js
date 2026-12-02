@@ -81,3 +81,18 @@ export function currentStreak(totals, today) {
   }
   return streak;
 }
+
+// "Today", "Yesterday", or a date such as "Monday, Mar 3"
+export function dayLabel(dateKey, today) {
+  if (dateKey === today) {
+    return 'Today';
+  }
+  if (dateKey === addDays(today, -1)) {
+    return 'Yesterday';
+  }
+  return fromDateKey(dateKey).toLocaleDateString(undefined, {
+    weekday: 'long',
+    month: 'short',
+    day: 'numeric',
+  });
+}

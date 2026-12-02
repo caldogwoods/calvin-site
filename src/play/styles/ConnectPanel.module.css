@@ -1,0 +1,73 @@
+/* Form box */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-hover);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+
+/* Numbered steps */
+.steps {
+  margin: 0;
+  padding-left: var(--space-5);
+  line-height: 1.7;
+  font-size: var(--font-md);
+}
+
+.steps a {
+  color: var(--accent-strong);
+  font-weight: 500;
+}
+
+.steps code {
+  padding: 1px 5px;
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+}
+
+/* Token input and buttons */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.input {
+  flex: 1 1 240px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.finePrint {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--font-xs);
+  line-height: 1.5;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .panel {
+    margin: var(--space-4);
+    padding: var(--space-4);
+  }
+}

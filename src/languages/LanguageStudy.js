@@ -1,6 +1,10 @@
 import React from 'react';
 import { useSearchParams } from 'react-router-dom';
-import './LanguageStudy.css';
+import Page from '../ui/Page';
+import PageHeader from '../ui/PageHeader';
+import TabList from '../ui/TabList';
+import Card from '../ui/Card';
+import EmptyState from '../ui/EmptyState';
 
 const TABS = [
   { key: 'korean', label: 'Korean 🇰🇷', nothingHereText: '아직 내용이 없습니다.' },
@@ -9,10 +13,11 @@ const TABS = [
 
 function LanguagePanel({ tab }) {
   return (
-    <div className="coming-soon">
-      <h3>{tab.label}</h3>
-      <p>{tab.nothingHereText || 'Nothing here yet.'}</p>
-    </div>
+    <Card>
+      <EmptyState title={tab.label}>
+        <p>{tab.nothingHereText || 'Nothing here yet.'}</p>
+      </EmptyState>
+    </Card>
   );
 }
 
@@ -20,38 +25,25 @@ export default function LanguageStudy() {
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedTab = TABS.find((tab) => tab.key === searchParams.get('lang')) || TABS[0];
 
-  const selectTab = (tab) => {
-    setSearchParams({ lang: tab.key }, { replace: true });
+  const selectTab = (key) => {
+    setSearchParams({ lang: key }, { replace: true });
   };
 
   return (
-    <div className="languages-container">
-      <header className="languages-header">
-        <div className="languages-title-row">
-          <h2>Language Study</h2>
-        </div>
-        <div className="languages-tabs" role="tablist" aria-label="Language options">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              role="tab"
-              id={`language-tab-${tab.key}`}
-              aria-selected={tab.key === selectedTab.key}
-              aria-controls="language-panel"
-              className={`languages-tab ${tab.key === selectedTab.key ? 'active' : ''}`}
-              onClick={() => {
-                selectTab(tab);
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </header>
+    <Page>
+      <PageHeader title="Language Study">
+        <TabList
+          label="Language options"
+          options={TABS}
+          value={selectedTab.key}
+          onChange={selectTab}
+          idPrefix="language-tab"
+          panelId="language-panel"
+        />
+      </PageHeader>
       <div id="language-panel" role="tabpanel" aria-labelledby={`language-tab-${selectedTab.key}`}>
         <LanguagePanel tab={selectedTab} />
       </div>
-    </div>
+    </Page>
   );
 }

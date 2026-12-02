@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import './DebugPanel.css';
+import Button from '../ui/Button';
+import ErrorText from '../ui/ErrorText';
+import SegmentedControl from '../ui/SegmentedControl';
+import styles from './styles/DebugPanel.module.css';
 
 // Admin debugging: a "{ } Debug" button that opens a side panel with a JSON tree.
 //   saved    the data the page uses (shown at once)
@@ -8,6 +11,14 @@ import './DebugPanel.css';
 //   name     used in the panel title and the downloaded file name
 
 const MAX_CHILDREN = 100; // array/object entries shown before "Show more"
+
+// Color of a plain value in the JSON tree, by its type
+const VALUE_CLASSES = {
+  string: styles.string,
+  number: styles.number,
+  boolean: styles.boolean,
+  null: styles.null,
+};
 
 function typeOf(value) {
   if (value === null) {
@@ -25,14 +36,14 @@ function JsonNode({ label, value, depth, openDepth }) {
   const [open, setOpen] = useState(depth < openDepth);
   const [limit, setLimit] = useState(MAX_CHILDREN);
 
-  const key = label !== undefined && <span className="json-key">{label}: </span>;
+  const key = label !== undefined && <span className={styles.key}>{label}: </span>;
 
   if (!isContainer) {
     const text = type === 'string' ? JSON.stringify(value) : String(value);
     return (
-      <div className="json-line">
+      <div className={styles.line}>
         {key}
-        <span className={`json-${type}`}>{text}</span>
+        <span className={VALUE_CLASSES[type]}>{text}</span>
       </div>
     );
   }
@@ -44,30 +55,30 @@ function JsonNode({ label, value, depth, openDepth }) {
       : `{${entries.length} ${entries.length === 1 ? 'key' : 'keys'}}`;
 
   return (
-    <div className="json-node">
+    <div>
       <button
         type="button"
-        className="json-toggle"
+        className={styles.toggle}
         onClick={() => {
           setOpen((o) => !o);
         }}
         aria-expanded={open}
       >
-        <span className="json-caret" aria-hidden="true">
+        <span className={styles.caret} aria-hidden="true">
           {open ? '▾' : '▸'}
         </span>
         {key}
-        <span className="json-summary">{summary}</span>
+        <span className={styles.summary}>{summary}</span>
       </button>
       {open && (
-        <div className="json-children">
+        <div className={styles.children}>
           {entries.slice(0, limit).map(([k, v]) => (
             <JsonNode key={k} label={k} value={v} depth={depth + 1} openDepth={openDepth} />
           ))}
           {entries.length > limit && (
             <button
               type="button"
-              className="json-more"
+              className={styles.more}
               onClick={() => {
                 setLimit((n) => n + MAX_CHILDREN);
               }}
@@ -127,6 +138,11 @@ export default function DebugPanel({ name, saved, loadRaw }) {
 
   const data = tab === 'saved' ? saved : raw;
 
+  const tabOptions = [{ key: 'saved', label: 'Saved' }];
+  if (loadRaw) {
+    tabOptions.push({ key: 'raw', label: 'Raw from PSN' });
+  }
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
@@ -148,23 +164,18 @@ export default function DebugPanel({ name, saved, loadRaw }) {
   let body;
   if (tab === 'raw' && raw == null) {
     body = (
-      <div className="debug-fetch">
+      <div className={styles.fetch}>
         <p>
           The unchanged responses from PlayStation. This makes new PSN requests and is not saved.
         </p>
-        <button
-          type="button"
-          className="ph-primary"
-          onClick={fetchRaw}
-          disabled={rawState === 'loading'}
-        >
+        <Button onClick={fetchRaw} disabled={rawState === 'loading'}>
           {rawState === 'loading' ? 'Fetching…' : 'Fetch raw data'}
-        </button>
-        {rawState && rawState !== 'loading' && <p className="ph-error">{rawState}</p>}
+        </Button>
+        {rawState && rawState !== 'loading' && <ErrorText>{rawState}</ErrorText>}
       </div>
     );
   } else if (data == null) {
-    body = <p className="debug-empty">No data yet.</p>;
+    body = <p className={styles.empty}>No data yet.</p>;
   } else {
     body = (
       <JsonNode key={`${tab}-${treeKey.id}`} value={data} depth={0} openDepth={treeKey.openDepth} />
@@ -175,7 +186,7 @@ export default function DebugPanel({ name, saved, loadRaw }) {
     <>
       <button
         type="button"
-        className="debug-open"
+        className={styles.openButton}
         onClick={() => {
           setOpen(true);
         }}
@@ -185,13 +196,13 @@ export default function DebugPanel({ name, saved, loadRaw }) {
       </button>
 
       {open && (
-        <div className="debug-backdrop" role="presentation" onClick={closeOnBackdropClick}>
-          <aside className="debug-panel" role="dialog" aria-label={`Debug: ${name}`}>
-            <header className="debug-header">
+        <div className={styles.backdrop} role="presentation" onClick={closeOnBackdropClick}>
+          <aside className={styles.panel} role="dialog" aria-label={`Debug: ${name}`}>
+            <header className={styles.header}>
               <h3>Debug: {name}</h3>
               <button
                 type="button"
-                className="debug-close"
+                className={styles.close}
                 onClick={() => {
                   setOpen(false);
                 }}
@@ -201,31 +212,10 @@ export default function DebugPanel({ name, saved, loadRaw }) {
               </button>
             </header>
 
-            <div className="debug-toolbar">
-              <div className="ph-sort" role="group" aria-label="Data">
-                <button
-                  type="button"
-                  className={tab === 'saved' ? 'active' : ''}
-                  onClick={() => {
-                    setTab('saved');
-                  }}
-                >
-                  Saved
-                </button>
-                {loadRaw && (
-                  <button
-                    type="button"
-                    className={tab === 'raw' ? 'active' : ''}
-                    onClick={() => {
-                      setTab('raw');
-                    }}
-                  >
-                    Raw from PSN
-                  </button>
-                )}
-              </div>
+            <div className={styles.toolbar}>
+              <SegmentedControl label="Data" options={tabOptions} value={tab} onChange={setTab} />
               {data != null && (
-                <div className="debug-actions">
+                <div className={styles.actions}>
                   <button
                     type="button"
                     onClick={() => {
@@ -257,7 +247,7 @@ export default function DebugPanel({ name, saved, loadRaw }) {
               )}
             </div>
 
-            <div className="debug-body">{body}</div>
+            <div className={styles.body}>{body}</div>
           </aside>
         </div>
       )}

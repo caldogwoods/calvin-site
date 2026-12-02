@@ -1,0 +1,195 @@
+/* The "{ } Debug" button on the page */
+.openButton {
+  padding: var(--space-1) var(--space-2);
+  background: none;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.openButton:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent);
+}
+
+/* Side panel over a dark backdrop */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(20, 22, 30, 0.35);
+}
+
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(680px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Title bar and close button */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  padding: 0 6px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Toolbar: data tabs on the left, actions on the right */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Expand, Collapse, Copy, Download */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.actions button {
+  padding: var(--space-1) 10px;
+  background: var(--accent-soft);
+  border: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--accent-strong);
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: var(--accent-soft-hover);
+}
+
+/* Scrolling content, and the "fetch" and "no data" messages */
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-3) var(--space-4) var(--space-6);
+  font-family: Menlo, Monaco, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.fetch,
+.empty {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--font-md);
+  color: var(--text-muted);
+}
+
+.fetch p {
+  margin: 0 0 var(--space-3);
+}
+
+/* JSON tree */
+.children {
+  margin-left: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--border);
+}
+
+.line {
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.toggle,
+.more {
+  display: block;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle:hover .summary {
+  color: var(--accent-strong);
+}
+
+.caret {
+  display: inline-block;
+  width: 14px;
+  color: var(--text-subtle);
+}
+
+.more {
+  margin-top: 2px;
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* Value colors */
+.key {
+  color: #7a3fb0;
+}
+
+.string {
+  color: #1f7a4c;
+}
+
+.number {
+  color: #0060b6;
+}
+
+.boolean {
+  color: #b26a00;
+}
+
+.null,
+.summary {
+  color: var(--text-subtle);
+}

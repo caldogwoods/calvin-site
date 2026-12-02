@@ -1,0 +1,64 @@
+.tabs {
+  display: flex;
+  gap: var(--space-1);
+  border-bottom: 1px solid var(--border-strong);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* One tab */
+.tab {
+  position: relative;
+  padding: 10px var(--space-4);
+  background: none;
+  border: none;
+  border-radius: 6px 6px 0 0;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.tab:hover {
+  color: var(--accent);
+  background: var(--surface-tint);
+}
+
+.active {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+/* Gradient line under the chosen tab */
+.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--gradient);
+}
+
+.tab:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .tab {
+    padding: 10px var(--space-3);
+  }
+}

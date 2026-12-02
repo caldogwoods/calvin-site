@@ -1,0 +1,232 @@
+/* Sticky bar across the top */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--gradient);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+/* Site name */
+.logo {
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+/* Page links, with a white line that grows under the hovered link */
+.links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.links a {
+  position: relative;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.links a:hover {
+  opacity: 0.8;
+}
+
+.links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s;
+}
+
+.links a:hover::after {
+  width: 100%;
+}
+
+/* Account button and its drop-down menu */
+.account {
+  position: relative;
+}
+
+.accountButton {
+  padding: var(--space-2) var(--space-4);
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  font-size: var(--font-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.accountButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+  min-width: 200px;
+  overflow: hidden;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.username {
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-tint);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  font-size: var(--font-md);
+  font-weight: 600;
+}
+
+.logout {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: white;
+  color: var(--danger);
+  border: none;
+  text-align: left;
+  font-size: var(--font-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout:hover {
+  background: var(--surface-tint);
+}
+
+/* Hamburger button: three lines that turn into an X when open */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  z-index: 110;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.line {
+  width: 28px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.open:nth-child(1) {
+  transform: rotate(45deg) translateY(10px);
+}
+
+.open:nth-child(2) {
+  opacity: 0;
+}
+
+.open:nth-child(3) {
+  transform: rotate(-45deg) translateY(-10px);
+}
+
+/* Phone: the links become a panel that slides in from the right */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .links {
+    position: fixed;
+    top: 60px;
+    right: -100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+    width: 70%;
+    max-width: 300px;
+    height: calc(100vh - 60px);
+    padding: 40px 30px;
+    background: var(--gradient);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease;
+  }
+
+  .mobileOpen {
+    right: 0;
+  }
+
+  .links a {
+    width: 100%;
+    padding: var(--space-3) 0;
+    font-size: 18px;
+  }
+
+  .links a::after {
+    display: none;
+  }
+
+  .account {
+    width: 100%;
+  }
+
+  .accountButton {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .dropdown {
+    position: static;
+    margin-top: var(--space-2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: none;
+  }
+
+  .username {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .logout {
+    background: transparent;
+    color: white;
+    font-size: 16px;
+  }
+
+  .logout:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}

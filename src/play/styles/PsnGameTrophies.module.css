@@ -1,0 +1,88 @@
+/* Back link and review button above the card */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Sort bar, then filter bar, under the header */
+.sortBar,
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-5);
+}
+
+.sortBar {
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  padding-bottom: 6px;
+}
+
+.filterBar {
+  padding-top: 6px;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Direction button, content select, and reveal checkbox */
+.direction {
+  padding: 7px var(--space-3);
+  background: white;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--text-body);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.direction:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-md);
+  background: white;
+}
+
+.direction:focus-visible,
+.select:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 1px;
+}
+
+.reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--font-md);
+  color: var(--text-body);
+  cursor: pointer;
+}
+
+/* Trophy list */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

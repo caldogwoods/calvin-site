@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { returnPath } from './authRedirect';
-import './Auth.css';
+import Banner from '../ui/Banner';
+import Button from '../ui/Button';
+import Field from '../ui/Field';
+import AuthLayout from '../ui/AuthLayout';
+import styles from './styles/Auth.module.css';
 
 export default function Register() {
   const [password, setPassword] = useState('');
@@ -42,61 +46,59 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <h2>Create an account for Calvin's Site</h2>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              id="username"
-              type="text"
-              value={username}
-              onChange={(e) => {
-                setUsername(e.target.value);
-              }}
-              required
-              disabled={loading}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-              }}
-              required
-              disabled={loading}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
-            <input
-              id="confirmPassword"
-              type="password"
-              value={confirmPassword}
-              onChange={(e) => {
-                setConfirmPassword(e.target.value);
-              }}
-              required
-              disabled={loading}
-            />
-          </div>
-          <button type="submit" disabled={loading} className="btn-primary">
-            {loading ? 'Creating account...' : 'Register'}
-          </button>
-        </form>
-        <p className="auth-link">
+    <AuthLayout
+      title="Create an account for Calvin's Site"
+      footer={
+        <>
           Already have an account?{' '}
           <Link to="/login" state={location.state}>
             Login here
           </Link>
-        </p>
-      </div>
-    </div>
+        </>
+      }
+    >
+      <form className={styles.form} onSubmit={handleSubmit}>
+        {error && <Banner tone="error">{error}</Banner>}
+        <Field label="Username" htmlFor="username">
+          <input
+            id="username"
+            type="text"
+            value={username}
+            onChange={(e) => {
+              setUsername(e.target.value);
+            }}
+            required
+            disabled={loading}
+          />
+        </Field>
+        <Field label="Password" htmlFor="password">
+          <input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+            }}
+            required
+            disabled={loading}
+          />
+        </Field>
+        <Field label="Confirm Password" htmlFor="confirmPassword">
+          <input
+            id="confirmPassword"
+            type="password"
+            value={confirmPassword}
+            onChange={(e) => {
+              setConfirmPassword(e.target.value);
+            }}
+            required
+            disabled={loading}
+          />
+        </Field>
+        <Button type="submit" fullWidth disabled={loading}>
+          {loading ? 'Creating account...' : 'Register'}
+        </Button>
+      </form>
+    </AuthLayout>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import styles from './styles/PaletteSwitcher.module.css';
 
 // Picker for trying the color palettes in src/theme.css. App.js shows it in
 // `npm start`, and on the live site only when the admin is signed in. A pick is
@@ -66,38 +67,6 @@ export function initDevPalette() {
   }
 }
 
-const styles = {
-  wrapper: {
-    position: 'fixed',
-    left: 12,
-    bottom: 12,
-    zIndex: 1000,
-    display: 'flex',
-    alignItems: 'center',
-    gap: 8,
-    padding: '6px 10px',
-    background: 'white',
-    border: '1px solid var(--border-strong)',
-    borderRadius: 999,
-    boxShadow: '0 2px 10px rgba(0, 0, 0, 0.15)',
-    fontSize: 13,
-    color: 'var(--text-body)',
-  },
-  swatch: {
-    width: 16,
-    height: 16,
-    borderRadius: '50%',
-    background: 'var(--gradient)',
-  },
-  select: {
-    font: 'inherit',
-    border: 'none',
-    background: 'none',
-    color: 'var(--text)',
-    cursor: 'pointer',
-  },
-};
-
 export default function PaletteSwitcher() {
   // '' means the site palette (no preview)
   const [preview, setPreview] = useState(() => readSaved() || '');
@@ -119,13 +88,13 @@ export default function PaletteSwitcher() {
 
   return (
     <label
-      style={styles.wrapper}
+      className={styles.wrapper}
       title="Preview the palettes in src/theme.css (only in this browser)"
     >
-      <span style={styles.swatch} aria-hidden="true" />
+      <span className={styles.swatch} aria-hidden="true" />
       Palette
       <select
-        style={styles.select}
+        className={styles.select}
         value={preview}
         onChange={(e) => {
           choose(e.target.value);

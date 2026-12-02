@@ -1,0 +1,94 @@
+/* Dialog box */
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  box-sizing: border-box;
+  padding: var(--space-6);
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+
+/* A closed <dialog> must stay hidden; display: flex above would show it */
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: rgba(45, 49, 66, 0.45);
+}
+
+/* Title, hint, and file path */
+.title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-md);
+  line-height: 1.5;
+}
+
+.path {
+  margin: 0;
+  font-size: var(--font-sm);
+  word-break: break-all;
+}
+
+.path code {
+  padding: 2px 6px;
+  background: var(--surface-tint);
+  border-radius: var(--radius-sm);
+}
+
+/* The new file */
+.output {
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--surface-tint);
+  border-radius: 6px;
+  font-size: var(--font-xs);
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Buttons at the bottom */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Looks like the primary Button, but it is a link to GitHub */
+.githubLink {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: var(--gradient);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.githubLink:hover {
+  opacity: 0.9;
+}
+
+.githubLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}

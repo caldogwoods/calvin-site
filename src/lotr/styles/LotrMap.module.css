@@ -1,0 +1,126 @@
+/* Page and title row */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* The map, with the era name over its top left corner */
+.mapWrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Make the image take most of the viewport height */
+  height: calc(100vh - 220px);
+  background: #111;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.mapImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fallback {
+  padding: var(--space-6);
+  color: #ddd;
+  text-align: center;
+}
+
+.selectedEra {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  z-index: 10;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Timeline under the map */
+.timeline {
+  /* Side padding is here, so the track spans the full width */
+  padding: var(--space-3) var(--space-6);
+  background: linear-gradient(180deg, #f7f7f7, #fff);
+  border-radius: 6px;
+}
+
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  /* No side padding: the notch positions are percentages of this width */
+  padding: 0;
+}
+
+.trackLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: #ddd;
+  border-radius: 2px;
+}
+
+.notch {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 18px;
+  background: #666;
+  cursor: pointer;
+}
+
+.active {
+  height: 22px;
+  background: #1f6feb;
+}
+
+.handle {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  background: #1f6feb;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  cursor: grab;
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+.labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0 0;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.eraLabel {
+  text-align: center;
+  font-size: 0.85rem;
+}

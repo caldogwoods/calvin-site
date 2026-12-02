@@ -1,0 +1,42 @@
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.cover {
+  display: flex;
+  justify-content: center;
+}
+
+/* Image, or a placeholder of the same size */
+.image,
+.placeholder {
+  width: 150px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  box-sizing: border-box;
+  background: var(--gradient);
+  color: white;
+  font-size: 40px;
+  text-align: center;
+}
+
+.failed {
+  font-size: var(--font-md);
+}

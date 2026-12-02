@@ -36,6 +36,14 @@
   --border: #ececf3; /* lines between rows */
   --border-strong: #dcdde6; /* input borders, card dividers */
 
+  /* Status and platform colors; the same in every palette */
+  --danger: #c0392b; /* error text, delete buttons */
+  --danger-soft: #fdecec; /* hover on delete buttons */
+  --warning-soft: #fff4e0; /* notice banners */
+  --warning-text: #8a5200; /* text on notice banners */
+  --playstation: #0070d1;
+  --nintendo: #e60012;
+
   /* Made from the values above; no need to change */
   --gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
   --accent-ring: color-mix(in srgb, var(--accent) 15%, transparent);

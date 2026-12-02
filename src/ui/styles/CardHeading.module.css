@@ -1,0 +1,11 @@
+.heading {
+  margin: 0 0 var(--space-5);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--accent);
+  color: var(--text);
+}
+
+.onGradient {
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}

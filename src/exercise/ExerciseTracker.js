@@ -1,9 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../supabaseClient';
+import Page from '../ui/Page';
+import PageHeader from '../ui/PageHeader';
+import Card from '../ui/Card';
+import Banner from '../ui/Banner';
+import Button from '../ui/Button';
+import Field from '../ui/Field';
+import ActivityList from './ActivityList';
+import CardHeading from '../ui/CardHeading';
+import LevelBadge from './LevelBadge';
 import { ACTIVITY_TYPES, POINT_THRESHOLDS } from './constants';
-import './ExerciseTracker.css';
+import styles from './styles/ExerciseTracker.module.css';
 
 export default function ExerciseTracker() {
   const { user } = useAuth();
@@ -115,40 +123,36 @@ export default function ExerciseTracker() {
 
   if (loading) {
     return (
-      <div className="exercise-container">
+      <Page>
         <p>Loading...</p>
-      </div>
+      </Page>
     );
   }
 
   return (
-    <div className="exercise-container">
-      <div className="exercise-header">
-        <h2>Exercise Tracker</h2>
-        <Link to="/exercise-stats" className="points-badge-link">
-          <div className="points-badge">
-            <span className="level-emoji">{currentLevel.emoji}</span>
-            <div>
-              <div className="level-title">{currentLevel.title}</div>
-              <div className="points-text">{Math.round(totalPoints * 10) / 10} points</div>
-              {nextLevel && (
-                <div className="next-level">
-                  {Math.round((nextLevel.points - totalPoints) * 10) / 10} to {nextLevel.title}
-                </div>
-              )}
-            </div>
-          </div>
-        </Link>
-      </div>
+    <Page>
+      <PageHeader
+        title="Exercise Tracker"
+        action={
+          <LevelBadge
+            currentLevel={currentLevel}
+            nextLevel={nextLevel}
+            totalPoints={totalPoints}
+          />
+        }
+      />
 
-      {error && <div className="error-message">{error}</div>}
+      {error && (
+        <div className={styles.error}>
+          <Banner tone="error">{error}</Banner>
+        </div>
+      )}
 
-      <div className="exercise-grid">
-        <div className="add-activity-card">
-          <h3>Log Activity</h3>
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="activity-type">Activity Type</label>
+      <div className={styles.grid}>
+        <Card padded>
+          <CardHeading>Log Activity</CardHeading>
+          <form className={styles.form} onSubmit={handleSubmit}>
+            <Field label="Activity Type" htmlFor="activity-type">
               <select
                 id="activity-type"
                 value={selectedActivity}
@@ -163,10 +167,9 @@ export default function ExerciseTracker() {
                   </option>
                 ))}
               </select>
-            </div>
+            </Field>
 
-            <div className="form-group">
-              <label htmlFor="duration">Duration (minutes)</label>
+            <Field label="Duration (minutes)" htmlFor="duration">
               <input
                 id="duration"
                 type="number"
@@ -180,10 +183,9 @@ export default function ExerciseTracker() {
                   submitting || !ACTIVITY_TYPES.find((a) => a.name === selectedActivity).multiplier
                 }
               />
-            </div>
+            </Field>
 
-            <div className="form-group">
-              <label htmlFor="activity-date">Date</label>
+            <Field label="Date" htmlFor="activity-date">
               <input
                 id="activity-date"
                 type="date"
@@ -194,10 +196,9 @@ export default function ExerciseTracker() {
                 disabled={submitting}
                 required
               />
-            </div>
+            </Field>
 
-            <div className="form-group">
-              <label htmlFor="notes">Notes</label>
+            <Field label="Notes" htmlFor="notes">
               <textarea
                 id="notes"
                 value={notes}
@@ -208,48 +209,19 @@ export default function ExerciseTracker() {
                 rows="3"
                 disabled={submitting}
               />
-            </div>
+            </Field>
 
-            <button type="submit" className="btn-primary" disabled={submitting}>
+            <Button type="submit" fullWidth disabled={submitting}>
               {submitting ? 'Adding...' : 'Add Activity'}
-            </button>
+            </Button>
           </form>
-        </div>
+        </Card>
 
-        <div className="activities-list-card">
-          <h3>Recent Activities</h3>
-          {activities.length === 0 ? (
-            <p className="no-activities">No activities yet. Start logging!</p>
-          ) : (
-            <div className="activities-list">
-              {activities.map((activity) => (
-                <div key={activity.id} className="activity-item">
-                  <div className="activity-header-row">
-                    <strong>{activity.activity_type}</strong>
-                    <span className="activity-points">{activity.points} pts</span>
-                  </div>
-                  <div className="activity-date">
-                    {new Date(activity.activity_date).toLocaleDateString()}
-                  </div>
-                  {activity.duration_minutes && (
-                    <div className="activity-duration">{activity.duration_minutes} minutes</div>
-                  )}
-                  {activity.notes && <div className="activity-notes">{activity.notes}</div>}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      deleteActivity(activity.id);
-                    }}
-                    className="btn-delete"
-                  >
-                    Delete
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        <Card padded>
+          <CardHeading>Recent Activities</CardHeading>
+          <ActivityList activities={activities} onDelete={deleteActivity} />
+        </Card>
       </div>
-    </div>
+    </Page>
   );
 }

@@ -1,0 +1,13 @@
+/* Login and Register forms */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* AdminRoute: the user id for the admin to copy */
+.userId {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+  word-break: break-all;
+}
