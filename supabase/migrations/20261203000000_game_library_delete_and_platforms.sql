@@ -5,7 +5,7 @@ create policy "Users delete from their own library"
   on public.game_library for delete
   using (auth.uid() = user_id);
 
--- Keep this list the same as PLATFORMS in src/library/gameFormats.js.
+-- Keep this list the same as PLATFORMS in src/game-library/gameFormats.js.
 -- `not valid` checks only new and changed rows, so older rows with other
 -- platform text stay. To find them:
 --   select id, name, platform from public.game_library

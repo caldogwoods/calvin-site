@@ -76,7 +76,7 @@
   white-space: nowrap;
 }
 
-/* Format pill */
+/* Format pill; fixed colors, so they do not change with the site palette */
 .format {
   flex: none;
   width: 92px;
@@ -93,8 +93,8 @@
 }
 
 .digital {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  background: #e8f1fb;
+  color: #0060b6;
 }
 
 .subscription {

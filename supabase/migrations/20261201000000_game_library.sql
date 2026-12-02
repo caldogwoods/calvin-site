@@ -2,7 +2,7 @@
 -- Run once in the Supabase SQL editor (or with `supabase db push`).
 --
 -- One row per copy: the same game on two platforms is two rows. `platform` is
--- free text (the page suggests common names). See src/library/gameFormats.js.
+-- free text (the page suggests common names). See src/game-library/gameFormats.js.
 
 create table if not exists public.game_library (
   id bigint generated always as identity primary key,
