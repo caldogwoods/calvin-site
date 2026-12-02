@@ -1,19 +1,19 @@
 {
   "files": {
-    "main.css": "/calvin-site/static/css/main.563bdbe6.css",
-    "main.js": "/calvin-site/static/js/main.33e4e46d.js",
+    "main.css": "/calvin-site/static/css/main.73c4afb3.css",
+    "main.js": "/calvin-site/static/js/main.27825a5e.js",
     "static/js/453.cf8f2f02.chunk.js": "/calvin-site/static/js/453.cf8f2f02.chunk.js",
     "static/media/map-of-middle-earth.jpeg": "/calvin-site/static/media/map-of-middle-earth.ae3bae5a08f4b823133b.jpeg",
     "static/media/middle-earth-detailed.jpg": "/calvin-site/static/media/middle-earth-detailed.13a524f3da08f0a54541.jpg",
     "static/media/lotr-first-age-map.webp": "/calvin-site/static/media/lotr-first-age-map.a0faf5eefed0f9128cfd.webp",
     "static/media/calvin-hobbes.jpg": "/calvin-site/static/media/calvin-hobbes.9ed339a168a8bd49701f.jpg",
     "index.html": "/calvin-site/index.html",
-    "main.563bdbe6.css.map": "/calvin-site/static/css/main.563bdbe6.css.map",
-    "main.33e4e46d.js.map": "/calvin-site/static/js/main.33e4e46d.js.map",
+    "main.73c4afb3.css.map": "/calvin-site/static/css/main.73c4afb3.css.map",
+    "main.27825a5e.js.map": "/calvin-site/static/js/main.27825a5e.js.map",
     "453.cf8f2f02.chunk.js.map": "/calvin-site/static/js/453.cf8f2f02.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.563bdbe6.css",
-    "static/js/main.33e4e46d.js"
+    "static/css/main.73c4afb3.css",
+    "static/js/main.27825a5e.js"
   ]
 }
