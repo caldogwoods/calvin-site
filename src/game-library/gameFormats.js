@@ -13,6 +13,7 @@ export const FORMAT_LABELS = Object.fromEntries(
 export const PLATFORMS = [
   'PS5',
   'PS4',
+  'PS4/PS5',
   'Nintendo Switch 2',
   'Nintendo Switch',
   'Steam',
