@@ -1,0 +1,58 @@
+/* "Searching…" or an error, under the name box */
+.status {
+  margin: 0;
+  color: var(--text-subtle);
+  font-size: var(--font-sm);
+}
+
+/* Scrolling list of matches */
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+/* One match: cover, then name and year/platforms */
+.result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 6px var(--space-2);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.result:hover {
+  background: var(--surface-hover);
+}
+
+.result:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: -2px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.details {
+  color: var(--text-muted);
+  font-size: var(--font-sm);
+}

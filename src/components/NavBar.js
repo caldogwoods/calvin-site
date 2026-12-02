@@ -71,6 +71,9 @@ export default function NavBar() {
           <Link to="play-history" onClick={closeMenu}>
             Play History
           </Link>
+          <Link to="game-library" onClick={closeMenu}>
+            Game Library
+          </Link>
           <Link to="language-study" onClick={closeMenu}>
             Language Study
           </Link>
