@@ -1,0 +1,12 @@
+{
+  "kind": "Movie",
+  "name": "Gladiator",
+  "creator": "Ridley Scott",
+  "seasons": null,
+  "releaseDate": "2000-05-05",
+  "watchedStart": "2026-11-27",
+  "watchedEnd": "2026-11-27",
+  "score": 8,
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/fb/Gladiator_%282000_film_poster%29.png/250px-Gladiator_%282000_film_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+  "review": "Great movie I've been meaning to see. Definitely feels slow in certain scenes in a way that might not be done nowadays"
+}
