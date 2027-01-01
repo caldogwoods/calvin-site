@@ -17,6 +17,11 @@
   height: 64px;
 }
 
+.lg {
+  width: 84px;
+  height: 112px;
+}
+
 /* No image */
 .placeholder {
   display: flex;

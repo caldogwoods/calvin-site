@@ -11,13 +11,14 @@ import { MEDIA_TYPES, TYPE_KEYS } from './mediaTypes';
 import styles from './styles/MediaReviews.module.css';
 
 // Each tab is a child route of /media-reviews (see App.js)
-const TABS = TYPE_KEYS.map((key) => ({ to: key, label: MEDIA_TYPES[key].tabLabel }));
+const REVIEW_TABS = TYPE_KEYS.map((key) => ({ to: key, label: MEDIA_TYPES[key].tabLabel }));
+const TABS = [...REVIEW_TABS, { to: 'top-games-2026', label: 'My Top 10 Games 2026' }];
 
 export default function MediaReviews() {
   const { pathname } = useLocation();
   const { isAdmin } = useAuth();
   // Start the add form on the type of the open tab
-  const currentTab = TABS.find((tab) => pathname.endsWith(`/${tab.to}`));
+  const currentTab = REVIEW_TABS.find((tab) => pathname.endsWith(`/${tab.to}`));
   const addUrl = `/media-reviews/new${currentTab ? `?type=${currentTab.to}` : ''}`;
 
   const addButton = isAdmin && (

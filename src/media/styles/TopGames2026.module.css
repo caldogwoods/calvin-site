@@ -1,0 +1,46 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+}
+
+.game + .game {
+  border-top: 1px solid var(--border);
+}
+
+.rank {
+  flex: none;
+  width: 44px;
+  color: var(--accent-strong);
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.title {
+  min-width: 0;
+  color: var(--text);
+  font-size: var(--font-xl);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .game {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .rank {
+    width: 36px;
+    font-size: 26px;
+  }
+}

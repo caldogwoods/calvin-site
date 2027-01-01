@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import LotrMap from './lotr/LotrMap';
 import MediaReviews from './media/MediaReviews';
 import ReviewTable from './media/ReviewTable';
+import TopGames2026 from './media/TopGames2026';
 import { TYPE_KEYS } from './media/mediaTypes';
 import AddReview from './media/AddReview';
 import ExerciseLayout from './exercise/ExerciseLayout';
@@ -38,6 +39,7 @@ function AppContent() {
           {TYPE_KEYS.map((type) => (
             <Route key={type} path={type} element={<ReviewTable key={type} type={type} />} />
           ))}
+          <Route path="top-games-2026" element={<TopGames2026 />} />
         </Route>
         <Route
           path="media-reviews/new"
